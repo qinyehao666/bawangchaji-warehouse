@@ -1,0 +1,65 @@
+DROP TABLE if EXISTS ods_order;
+
+CREATE TABLE ods_order (
+#【订单明细】
+  order_no              VARCHAR ( 255 ) COMMENT '订单号',
+  
+  user_id               VARCHAR ( 255 ) COMMENT '用户id',
+  
+  is_new_customer       VARCHAR ( 255 ) COMMENT '是否新客',
+  
+  member_level          VARCHAR ( 64 ) COMMENT '会员等级',
+  
+  item_no               VARCHAR ( 255 ) COMMENT '商品号',
+  
+  item_name             VARCHAR ( 128 ) COMMENT '商品名称',
+  
+  item_spec             VARCHAR ( 64 ) COMMENT '商品规格',
+   
+  sugar_level           VARCHAR ( 32 ) COMMENT '含糖量',
+  
+  ice_level             VARCHAR ( 32 ) COMMENT '冰量',
+  
+  order_time_str        VARCHAR ( 64 ) COMMENT '原始订单时间字符串，原样保留',
+  
+  item_category         VARCHAR ( 64 ) COMMENT '商品种类',
+  
+  item_price_str        VARCHAR ( 32 ) COMMENT '商品单价原始文本',
+  
+  discount_type         VARCHAR ( 64 ) COMMENT '优惠类型',
+  
+  discount_amt_str      VARCHAR ( 32 ) COMMENT '优惠金额原始文本',
+  
+  item_cnt_str          VARCHAR ( 32 ) COMMENT '商品购买数量原始文本',
+  
+  order_total_amt_str   VARCHAR ( 32 ) COMMENT '订单总价原始文本',
+  
+  pay_amt_str           VARCHAR ( 32 ) COMMENT '实付金额原始文本',
+  
+  order_channel         VARCHAR ( 64 ) COMMENT '下单渠道',
+  
+  delivery_fee_str      VARCHAR ( 255 ) COMMENT '配送费',
+  
+  delivery_type_str     VARCHAR ( 255 ) COMMENT '履约',
+  
+  city_area             VARCHAR ( 64 ) COMMENT '城市区域原始文本',
+  
+  store_code            VARCHAR ( 64 ) COMMENT '门店编码',
+  
+  store_type            VARCHAR ( 32 ) COMMENT '门店类型：直营/加盟/快闪',
+  
+  order_status          VARCHAR ( 32 ) COMMENT '订单状态',
+  
+  refund_reason         VARCHAR ( 255 ) COMMENT '退款原因',
+  
+  refund_amt_str        VARCHAR ( 255 ) COMMENT '退款金额',
+  
+  batch_dt              VARCHAR ( 20 ) COMMENT '数据入库批次日期',
+  
+  load_time             DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '入库时间',
+  
+  src_file              VARCHAR ( 128 ) COMMENT '霸王茶姬订单脏数据100000行_GB18030.csv',
+  
+  KEY idx_batch_dt ( batch_dt ) 
+  
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT '霸王茶姬-订单明细ODS贴源表';
