@@ -1,0 +1,12 @@
+SELECT COUNT(*) AS 总行数 , 
+
+       COUNT(batch_dt) AS batch_dt非空 ,
+
+       COUNT(src_file) AS src_file非空 ,
+       
+       MIN(load_time) AS 最早入库日期 ,
+       
+       MAX(load_time) AS 最晚入库日期 
+       
+FROM ods_order ;       
+       
